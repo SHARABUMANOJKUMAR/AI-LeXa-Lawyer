@@ -32,8 +32,8 @@ export const Footer: React.FC = () => {
             <div className="flex items-center gap-3">
               <LadyJustice size={36} className="text-primary" />
               <div>
-                <h3 className="font-serif font-bold text-gradient-gold">LeXa AI Lawyer</h3>
-                <p className="text-xs text-muted-foreground">Smart Judiciary of India</p>
+                <h3 className="font-serif font-bold bg-gradient-to-r from-orange-500 via-rose-500 to-violet-600 bg-clip-text text-transparent">LeXa AI Lawyer</h3>
+                <p className="text-xs text-muted-foreground">FIR-first • Telugu-first</p>
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -134,7 +134,7 @@ export const Footer: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
               <Scale className="w-4 h-4 text-primary" />
-              <span>© 2024  LeXa AI Lawyer – Smart Judiciary of India. All rights reserved.</span>
+              <span>© 2024  LeXa AI Lawyer – FIR-first • Telugu-first. All rights reserved.</span>
             </div>
             <div className="flex items-center gap-4">
               <Link to="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>

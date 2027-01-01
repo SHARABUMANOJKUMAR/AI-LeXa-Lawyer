@@ -1,484 +1,141 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  Scale, MessageSquare, FileText, Shield, Users, BookOpen, ChevronRight, Sparkles,
-  ArrowRight, CheckCircle, AlertTriangle, Gavel, Brain, Zap, Lock, Globe, Search,
-  Upload, PlayCircle, Star, Building2, BadgeCheck, Quote,
-} from "lucide-react";
+import { Scale, MessageSquare, FileText, Shield, ArrowRight, CheckCircle, AlertTriangle, Phone, Landmark, Smartphone, HeartHandshake, Wallet, SearchCheck, FolderCheck, ListChecks, Sparkles, BadgeIndianRupee } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Layout } from "@/components/Layout";
-import { AgentNetwork } from "@/components/AgentNetwork";
-import { LadyJustice } from "@/components/LadyJustice";
-const features = [{
-  icon: MessageSquare,
-  title: "AI Legal Chat",
-  description: "Get instant guidance on your legal issues with our multi-agent AI system trained on Indian law.",
-  link: "/chat"
-}, {
-  icon: FileText,
-  title: "FIR & Document Drafting",
-  description: "Generate legally sound FIR drafts, complaints, and legal notices in proper format.",
-  link: "/chat"
-}, {
-  icon: Shield,
-  title: "False Case Defense",
-  description: "Analyze accusations, identify weak claims, and understand your defense options.",
-  link: "/chat"
-}, {
-  icon: Scale,
-  title: "Law Section Mapping",
-  description: "Automatic identification of applicable IPC, BNS, and CrPC sections for your case.",
-  link: "/chat"
-}, {
-  icon: Users,
-  title: "Lawyer Connection",
-  description: "Connect with verified advocates when you need professional legal representation.",
-  link: "/lawyers"
-}, {
-  icon: BookOpen,
-  title: "Legal Resources",
-  description: "Access comprehensive database of Indian laws, sections, and court judgments.",
-  link: "/resources"
-}];
-const stats = [{
-  value: "500+",
-  label: "IPC Sections Covered"
-}, {
-  value: "358",
-  label: "BNS Sections Mapped"
-}, {
-  value: "24/7",
-  label: "AI Availability"
-}, {
-  value: "100%",
-  label: "Privacy Protected"
-}];
-const legalCodes = [{
-  name: "Indian Penal Code (IPC)",
-  sections: "500+ Sections",
-  status: "Active"
-}, {
-  name: "Bharatiya Nyaya Sanhita (BNS)",
-  sections: "358 Sections",
-  status: "New"
-}, {
-  name: "Criminal Procedure Code",
-  sections: "484 Sections",
-  status: "Active"
-}, {
-  name: "Indian Constitution",
-  sections: "395 Articles",
-  status: "Foundation"
-}];
-const testimonials = [
-  { name: "Priya S.", role: "Small Business Owner", quote: "LeXa explained the FIR process in minutes. It felt like having a lawyer on call at 2am." },
-  { name: "Adv. Rohan M.", role: "Advocate, Delhi HC", quote: "The section mapping is remarkably accurate. It saves me hours during client intake." },
-  { name: "Kavya R.", role: "Student", quote: "I finally understood my rights under Article 21. Beautiful, calm, and easy to use." },
+
+const problems = [
+  { icon: Wallet, title: "UPI / Online Money Fraud", telugu: "Money poyinda?", desc: "1930 ki call, cybercrime complaint, bank steps — clear checklist.", color: "from-orange-500 to-rose-500", bg: "bg-orange-50" },
+  { icon: Shield, title: "Harassment / Threats", telugu: "Bediristunnara?", desc: "Messages save cheyandi, evidence list, complaint draft ready.", color: "from-violet-500 to-fuchsia-500", bg: "bg-violet-50" },
+  { icon: Smartphone, title: "Theft / Lost Phone", telugu: "Phone poyinda?", desc: "IMEI, bill, last location — police complaint format simple ga.", color: "from-sky-500 to-blue-600", bg: "bg-sky-50" },
+  { icon: SearchCheck, title: "Money Not Returned", telugu: "Dabbulu ivvatleda?", desc: "Proofs organize chesi, notice / complaint next step telusukondi.", color: "from-emerald-500 to-teal-500", bg: "bg-emerald-50" },
+  { icon: HeartHandshake, title: "Family Safety", telugu: "Safety first", desc: "Danger unte mundu 112. Tarvata legal-aid route clear ga.", color: "from-pink-500 to-red-500", bg: "bg-pink-50" },
 ];
 
-const practiceAreas = [
-  { icon: Shield, label: "Criminal Law", color: "from-blue-500 to-indigo-500" },
-  { icon: Building2, label: "Property Law", color: "from-purple-500 to-fuchsia-500" },
-  { icon: Users, label: "Family Law", color: "from-pink-500 to-rose-500" },
-  { icon: FileText, label: "Consumer Rights", color: "from-sky-500 to-cyan-500" },
-  { icon: Scale, label: "Civil Disputes", color: "from-amber-500 to-orange-500" },
-  { icon: BookOpen, label: "Constitutional", color: "from-emerald-500 to-teal-500" },
+const steps = [
+  { n: "1", title: "Mee problem cheppandi", desc: "Telugu leda English lo, simple words lo story cheppandi.", color: "from-orange-500 to-amber-400" },
+  { n: "2", title: "Evidence checklist", desc: "Em save cheyali, em teesukellali — okka clear list.", color: "from-violet-500 to-purple-500" },
+  { n: "3", title: "FIR / Complaint draft", desc: "Mee facts tho matrame draft. Sections police / advocate decide chestaru.", color: "from-sky-500 to-cyan-400" },
+  { n: "4", title: "Correct route", desc: "112, 1930, cybercrime.gov.in, police station, Tele-Law 14454.", color: "from-emerald-500 to-green-400" },
 ];
 
-const workflow = [
-  { step: "01", title: "Describe your situation", desc: "Chat, upload documents, or record voice — the AI listens without judgment." },
-  { step: "02", title: "AI analyzes & maps laws", desc: "Multi-agent system identifies IPC, BNS, and CrPC sections that apply." },
-  { step: "03", title: "Get clear guidance", desc: "Understand your rights, generate an FIR, and know your next best step." },
+const packs = [
+  { name: "Free", price: "₹0", items: ["Legal information", "1 basic checklist", "Emergency routes"], color: "border-emerald-300 bg-emerald-50" },
+  { name: "FIR Draft Pack", price: "₹49", items: ["Complaint draft PDF", "Evidence list", "Station steps"], color: "border-orange-400 bg-orange-50 ring-2 ring-orange-200", tag: "Most useful" },
+  { name: "Draft + Follow-up", price: "₹99", items: ["Draft pack anni", "Follow-up diary", "Reminders"], color: "border-violet-300 bg-violet-50" },
 ];
 
-const faqs = [
-  { q: "Is LeXa a replacement for a lawyer?", a: "No. LeXa provides guidance and information. For representation, we help you connect with verified advocates." },
-  { q: "Which laws does the AI understand?", a: "Indian Constitution, IPC, BNS (2023), CrPC, and major Supreme Court judgments." },
-  { q: "Is my data private?", a: "Yes. Conversations are encrypted end-to-end and we never share personal information." },
-  { q: "Can I generate an FIR draft?", a: "Yes. LeXa produces court-ready FIR drafts in the official Indian format, ready to print." },
-];
-
-const Index: React.FC = () => {
-  return (
-    <Layout>
-      {/* ========== HERO ========== */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-background" />
-        
-        {/* Ashoka Chakra faint background */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none mix-blend-screen w-[80vw] h-[80vw] max-w-[800px] max-h-[800px]">
-          <svg viewBox="0 0 100 100" className="w-full h-full text-white chakra-spin">
-            <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="2"/>
-            <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth="1"/>
-            <circle cx="50" cy="50" r="10" fill="currentColor"/>
-            {/* Generating spokes */}
-            {[...Array(24)].map((_, i) => (
-              <g key={i} transform={`rotate(${i * 15} 50 50)`}>
-                <polygon points="50,10 48,40 52,40" fill="currentColor"/>
-              </g>
-            ))}
-          </svg>
+const Index: React.FC = () => (
+  <Layout>
+    <section className="relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-orange-100 via-rose-50 to-violet-100" />
+      <div className="blob w-96 h-96 bg-orange-300/50 -top-24 -left-24" />
+      <div className="blob w-96 h-96 bg-violet-300/50 top-40 -right-24" />
+      <div className="blob w-72 h-72 bg-sky-300/50 bottom-0 left-1/3" />
+      <div className="container mx-auto px-4 relative pt-14 pb-16 md:pt-24 md:pb-24 text-center">
+        <Badge className="mb-5 rounded-full bg-white text-violet-700 border border-violet-200 px-4 py-1.5 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 mr-1" /> FIR-first • Telugu-first • Evidence-first
+        </Badge>
+        <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.08] tracking-tight text-slate-900 max-w-4xl mx-auto">
+          Police station ki velle mundu,
+          <span className="block bg-gradient-to-r from-orange-500 via-rose-500 to-violet-600 bg-clip-text text-transparent">mee complaint ready.</span>
+        </h1>
+        <p className="mt-6 text-base md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          AI LeXa Lawyer common people ki legal information simple ga cheptundi — evidence checklist, FIR / complaint draft, correct next step. Lawyer ni replace cheyadu.
+        </p>
+        <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
+          <Link to="/chat"><Button size="xl" className="w-full sm:w-auto rounded-2xl h-14 px-8 bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-300 hover:scale-[1.02] transition-transform font-bold"><MessageSquare className="w-5 h-5 mr-2" /> Problem cheppandi<ArrowRight className="w-5 h-5 ml-2" /></Button></Link>
+          <Link to="/case-intake"><Button size="xl" variant="outline" className="w-full sm:w-auto rounded-2xl h-14 px-8 bg-white border-violet-300 text-violet-700 hover:bg-violet-50 font-bold"><FileText className="w-5 h-5 mr-2" /> FIR draft start cheyi</Button></Link>
         </div>
-
-        {/* Faint corner accents like scales/gavel if needed */}
-        <div className="absolute bottom-20 left-20 opacity-5">
-           <Gavel className="w-48 h-48 -rotate-45" />
+        <div className="mt-8 flex flex-wrap justify-center gap-2 text-sm font-semibold">
+          <a href="tel:112" className="inline-flex items-center gap-1.5 rounded-full bg-red-500 text-white px-4 py-2 shadow"><Phone className="w-4 h-4" /> Danger: 112</a>
+          <a href="tel:1930" className="inline-flex items-center gap-1.5 rounded-full bg-orange-500 text-white px-4 py-2 shadow"><Wallet className="w-4 h-4" /> Money fraud: 1930</a>
+          <a href="tel:14454" className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 text-white px-4 py-2 shadow"><Landmark className="w-4 h-4" /> Tele-Law: 14454</a>
         </div>
-        <div className="absolute top-32 right-20 opacity-5">
-           <Scale className="w-48 h-48" />
+      </div>
+    </section>
+
+    <section className="py-16 md:py-20 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <Badge className="mb-3 rounded-full bg-orange-100 text-orange-700 border-0">Mundu 5 problems matrame</Badge>
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold text-slate-900">Mee problem <span className="bg-gradient-to-r from-violet-600 to-sky-500 bg-clip-text text-transparent">edi?</span></h2>
+          <p className="text-slate-500 mt-3">Narrow ga start chesthe answers correct ga, trust strong ga untundi.</p>
         </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="animate-fade-in-up text-center w-full max-w-4xl mx-auto flex flex-col items-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/50 backdrop-blur px-4 py-1.5 text-xs font-medium text-primary shadow-card mb-8">
-              <Sparkles className="w-3.5 h-3.5" />
-              Powered by Multi-Agent AI System
-            </span>
-
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight mb-4 text-primary">
-              LeXa AI Lawyer
-              <br />
-              <span className="text-foreground">
-                Smart Judiciary of India
-              </span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-              Empowering citizens with AI-powered legal guidance. Understand your
-              rights under the Indian Constitution, IPC, BNS, and CrPC with
-              intelligent multi-agent assistance.
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-4 mb-10">
-              <Link to="/chat">
-                <Button size="xl" className="rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-[1.02] transition-all shadow-gold font-semibold px-8 h-14">
-                  <MessageSquare className="w-5 h-5 mr-2" />
-                  Start Legal Consultation
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </Link>
-              <Link to="/case-intake">
-                <Button size="xl" variant="outline" className="rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/10 hover:text-primary font-semibold px-8 h-14">
-                  <FileText className="w-5 h-5 mr-2" />
-                  File New Case
-                </Button>
-              </Link>
-            </div>
-
-            <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-sm text-muted-foreground mb-16">
-              <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success" /> Based on Indian Constitution</div>
-              <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success" /> IPC & BNS Compliant</div>
-              <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success" /> Privacy Protected</div>
-            </div>
-
-            {/* Scroll Indicator */}
-            <div className="w-8 h-12 rounded-full border-2 border-primary/30 flex justify-center p-1 mx-auto animate-pulse">
-              <div className="w-1.5 h-3 bg-primary rounded-full animate-bounce" />
-            </div>
-          </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {problems.map((p) => { const Icon = p.icon; return (
+            <Link key={p.title} to="/chat" className={`group rounded-3xl ${p.bg} border border-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all p-6`}>
+              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${p.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}><Icon className="w-7 h-7 text-white" /></div>
+              <p className="mt-4 text-sm font-bold text-slate-500">{p.telugu}</p>
+              <h3 className="font-display text-xl font-bold text-slate-900">{p.title}</h3>
+              <p className="text-slate-600 text-sm mt-2 leading-relaxed">{p.desc}</p>
+              <span className="inline-flex items-center mt-4 text-sm font-bold text-violet-700">Start cheyi <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" /></span>
+            </Link>); })}
+          <Link to="/resources" className="group rounded-3xl bg-gradient-to-br from-violet-600 via-purple-600 to-sky-500 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all p-6">
+            <Scale className="w-12 h-12" />
+            <h3 className="font-display text-xl font-bold mt-4">Legal Resources</h3>
+            <p className="text-white/85 text-sm mt-2">BNS, BNSS, Constitution — official sources tho telusukondi.</p>
+            <span className="inline-flex items-center mt-4 text-sm font-bold">Chudandi <ArrowRight className="w-4 h-4 ml-1" /></span>
+          </Link>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* ========== STATS ========== */}
-      <section className="relative -mt-10 z-10">
-        <div className="container mx-auto px-4">
-          <div className="rounded-3xl glass-card shadow-elevated p-6 md:p-10">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {stats.map((stat, i) => (
-                <div key={stat.label} className="text-center animate-fade-in-up" style={{ animationDelay: `${i * 80}ms` }}>
-                  <div className="text-3xl md:text-5xl font-display font-bold text-gradient-primary mb-1">{stat.value}</div>
-                  <div className="text-xs md:text-sm text-muted-foreground">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
+    <section className="py-16 md:py-20 bg-gradient-to-br from-violet-50 via-white to-sky-50">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-10">
+          <Badge className="mb-3 rounded-full bg-violet-100 text-violet-700 border-0">10 minutes lo ready</Badge>
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold text-slate-900">Ela work avutundi?</h2>
         </div>
-      </section>
-
-      {/* ========== FEATURES ========== */}
-      <section className="py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <Badge className="mb-4 rounded-full bg-primary/10 text-primary border-0 hover:bg-primary/15">Features</Badge>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-              Everything you need to <span className="text-gradient-primary">navigate the law</span>
-            </h2>
-            <p className="text-muted-foreground text-lg">
-              From clarity on your rights to court-ready drafts, LeXa handles it end-to-end.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, i) => {
-              const Icon = feature.icon;
-              const gradients = [
-                "from-blue-500 to-indigo-500",
-                "from-purple-500 to-pink-500",
-                "from-amber-500 to-orange-500",
-                "from-sky-500 to-cyan-500",
-                "from-emerald-500 to-teal-500",
-                "from-rose-500 to-fuchsia-500",
-              ];
-              return (
-                <Link key={feature.title} to={feature.link}>
-                  <div
-                    className="group h-full rounded-3xl bg-card border border-border p-7 shadow-card hover-lift transition-all animate-fade-in-up relative overflow-hidden"
-                    style={{ animationDelay: `${i * 80}ms` }}
-                  >
-                    <div className={`absolute -top-16 -right-16 w-40 h-40 rounded-full bg-gradient-to-br ${gradients[i % gradients.length]} opacity-10 group-hover:opacity-20 transition-opacity blur-2xl`} />
-                    <div className={`relative w-14 h-14 rounded-2xl bg-gradient-to-br ${gradients[i % gradients.length]} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
-                      <Icon className="w-7 h-7 text-white" />
-                    </div>
-                    <h3 className="font-display text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">{feature.description}</p>
-                    <div className="flex items-center text-primary text-sm font-semibold">
-                      Explore
-                      <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {steps.map((s) => (
+            <div key={s.n} className="rounded-3xl bg-white border border-slate-100 shadow-md p-6 hover:-translate-y-1 hover:shadow-xl transition-all">
+              <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${s.color} text-white font-display font-extrabold text-xl flex items-center justify-center shadow-lg`}>{s.n}</div>
+              <h3 className="font-display text-lg font-bold text-slate-900 mt-4">{s.title}</h3>
+              <p className="text-slate-600 text-sm mt-2 leading-relaxed">{s.desc}</p>
+            </div>))}
         </div>
-      </section>
-
-      {/* ========== PRACTICE AREAS ========== */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-purple-500/5 to-background" />
-        <div className="container mx-auto px-4 relative">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <Badge className="mb-4 rounded-full bg-purple-100 text-purple-700 border-0">Practice Areas</Badge>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-              Coverage across <span className="text-gradient-primary">Indian law</span>
-            </h2>
-            <p className="text-muted-foreground text-lg">Six major practice areas, hundreds of sections mapped.</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {practiceAreas.map((p, i) => {
-              const Icon = p.icon;
-              return (
-                <div key={p.label} className="group rounded-2xl bg-card border border-border p-5 text-center hover-lift shadow-card animate-fade-in-up" style={{ animationDelay: `${i * 60}ms` }}>
-                  <div className={`w-12 h-12 mx-auto rounded-xl bg-gradient-to-br ${p.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <p className="text-sm font-semibold">{p.label}</p>
-                </div>
-              );
-            })}
-          </div>
+        <div className="mt-8 grid md:grid-cols-3 gap-4 text-sm font-semibold text-slate-700">
+          {["True facts matrame ivvandi", "Draft sign chese mundu full ga chadavandi", "Sections final ga police / advocate decide chestaru"].map((t) => (
+            <div key={t} className="flex items-center gap-2 rounded-2xl bg-white border border-emerald-100 px-4 py-3 shadow-sm"><CheckCircle className="w-5 h-5 text-emerald-500 shrink-0" />{t}</div>))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* ========== HOW IT WORKS ========== */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <Badge className="mb-4 rounded-full bg-sky-100 text-sky-700 border-0">Workflow</Badge>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-              Legal clarity in <span className="text-gradient-sky">three simple steps</span>
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6 relative">
-            <div className="hidden md:block absolute top-16 left-[16.6%] right-[16.6%] h-0.5 bg-gradient-to-r from-primary/30 via-purple-400/30 to-sky-400/30" />
-            {workflow.map((w, i) => (
-              <div key={w.step} className="relative rounded-3xl bg-card border border-border p-8 shadow-card hover-lift animate-fade-in-up" style={{ animationDelay: `${i * 100}ms` }}>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-purple-500 text-white font-display font-bold text-lg flex items-center justify-center mb-5 shadow-lg">
-                  {w.step}
-                </div>
-                <h3 className="font-display text-xl font-semibold mb-2">{w.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
+    <section className="py-16 md:py-20 bg-white">
+      <div className="container mx-auto px-4 max-w-5xl">
+        <div className="text-center mb-10">
+          <Badge className="mb-3 rounded-full bg-emerald-100 text-emerald-700 border-0"><BadgeIndianRupee className="w-3.5 h-3.5 mr-1" /> Simple pricing test</Badge>
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold text-slate-900">Free ga start cheyi</h2>
+          <p className="text-slate-500 mt-3">Emergency guidance ki eppudu charge cheyam. FIR registration / money return guarantee ledu.</p>
         </div>
-      </section>
-
-      {/* ========== AI ARCHITECTURE ========== */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/5 to-sky-500/5" />
-        <div className="container mx-auto px-4 relative">
-          <div className="text-center mb-14">
-            <Badge className="mb-4 rounded-full bg-primary/10 text-primary border-0">
-              <Brain className="w-3 h-3 mr-1" /> AI Architecture
-            </Badge>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">Multi-Agent AI System</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Specialized agents collaborate — one interprets law, one drafts documents, one verifies ethics.
-            </p>
-          </div>
-          <div className="rounded-3xl bg-card/70 backdrop-blur border border-border p-6 md:p-10 shadow-elevated">
-            <AgentNetwork />
-          </div>
+        <div className="grid md:grid-cols-3 gap-5">
+          {packs.map((p) => (
+            <div key={p.name} className={`relative rounded-3xl border-2 ${p.color} p-6 shadow-md`}>
+              {p.tag && <span className="absolute -top-3 right-5 rounded-full bg-orange-500 text-white text-xs font-bold px-3 py-1">{p.tag}</span>}
+              <h3 className="font-bold text-slate-700">{p.name}</h3>
+              <p className="font-display text-4xl font-extrabold text-slate-900 mt-2">{p.price}</p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">{p.items.map((i) => <li key={i} className="flex gap-2"><ListChecks className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />{i}</li>)}</ul>
+            </div>))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* ========== LEGAL FRAMEWORK ========== */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <Badge className="mb-4 rounded-full bg-amber-100 text-amber-700 border-0">Legal Framework</Badge>
-              <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-                Built on <span className="text-gradient-primary">Indian Law</span>
-              </h2>
-              <p className="text-muted-foreground text-lg mb-8">
-                Every response is grounded in current Indian legal codes, always cited, always transparent.
-              </p>
-              <div className="space-y-3">
-                {legalCodes.map((code, i) => (
-                  <div key={code.name} className="flex items-center justify-between p-5 rounded-2xl bg-card border border-border shadow-card hover-lift animate-fade-in-up" style={{ animationDelay: `${i * 80}ms` }}>
-                    <div className="flex items-center gap-4">
-                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary/10 to-purple-500/10 flex items-center justify-center">
-                        <BookOpen className="w-5 h-5 text-primary" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold">{code.name}</h4>
-                        <p className="text-sm text-muted-foreground">{code.sections}</p>
-                      </div>
-                    </div>
-                    <span className={`text-xs font-semibold px-3 py-1 rounded-full ${code.status === "New" ? "bg-amber-100 text-amber-700" : "bg-primary/10 text-primary"}`}>
-                      {code.status}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="absolute -inset-6 bg-gradient-to-br from-primary/20 via-purple-400/20 to-sky-400/20 blur-2xl rounded-3xl" />
-              <div className="relative rounded-3xl bg-card border border-border shadow-elevated p-8">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-display text-2xl font-bold">Fundamental Rights</h3>
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center">
-                    <Scale className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  {[
-                    { art: "14", text: "Equality before law and equal protection of laws" },
-                    { art: "19", text: "Freedom of speech, assembly, and movement" },
-                    { art: "21", text: "Protection of life and personal liberty" },
-                    { art: "22", text: "Protection against arrest and detention" },
-                  ].map((r) => (
-                    <div key={r.art} className="flex gap-4 items-start p-4 rounded-2xl bg-gradient-to-r from-primary/5 to-purple-500/5 hover:from-primary/10 hover:to-purple-500/10 transition-colors">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center flex-shrink-0">
-                        <span className="text-xs font-bold text-white">Art {r.art}</span>
-                      </div>
-                      <p className="text-sm text-foreground/90 pt-1">{r.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className="pb-16 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="max-w-4xl mx-auto rounded-3xl border border-amber-200 bg-amber-50 p-6 flex gap-4">
+          <AlertTriangle className="w-6 h-6 text-amber-600 shrink-0" />
+          <p className="text-sm text-amber-900 leading-relaxed"><strong>Legal Disclaimer:</strong> AI LeXa legal information matrame istundi, legal advice kaadu. Advocate tho attorney-client relationship ledu. Mee case kosam qualified advocate ni consult cheyandi. Immediate danger unte 112 ki call cheyandi.</p>
         </div>
-      </section>
-
-      {/* ========== TESTIMONIALS ========== */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-sky-500/5 to-background" />
-        <div className="container mx-auto px-4 relative">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <Badge className="mb-4 rounded-full bg-emerald-100 text-emerald-700 border-0">Testimonials</Badge>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-              Loved by citizens & advocates
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
-              <div key={t.name} className="rounded-3xl bg-card border border-border p-8 shadow-card hover-lift animate-fade-in-up" style={{ animationDelay: `${i * 100}ms` }}>
-                <Quote className="w-8 h-8 text-primary/30 mb-4" />
-                <p className="text-foreground/90 leading-relaxed mb-6">"{t.quote}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center text-white font-semibold">
-                    {t.name[0]}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm">{t.name}</p>
-                    <p className="text-xs text-muted-foreground">{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="relative overflow-hidden max-w-5xl mx-auto mt-10 rounded-[2rem] bg-gradient-to-br from-orange-500 via-rose-500 to-violet-600 p-10 md:p-14 text-center text-white shadow-2xl">
+          <FolderCheck className="w-12 h-12 mx-auto mb-4" />
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold">Bayapadakandi. Mundu ready avvandi.</h2>
+          <p className="text-white/90 mt-3 max-w-xl mx-auto">Mee story, evidence, draft, next step — anni okka chota clear ga.</p>
+          <Link to="/chat"><Button size="xl" className="mt-7 rounded-2xl h-14 px-8 bg-white text-rose-600 hover:bg-white/95 font-extrabold shadow-lg">Ippude start cheyi<ArrowRight className="w-5 h-5 ml-2" /></Button></Link>
         </div>
-      </section>
-
-      {/* ========== FAQ ========== */}
-      <section className="py-24">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="text-center mb-14">
-            <Badge className="mb-4 rounded-full bg-primary/10 text-primary border-0">FAQ</Badge>
-            <h2 className="font-display text-4xl md:text-5xl font-bold">
-              Frequently asked questions
-            </h2>
-          </div>
-          <div className="space-y-4">
-            {faqs.map((f, i) => (
-              <details key={f.q} className="group rounded-2xl bg-card border border-border p-6 shadow-card hover:shadow-elevated transition-shadow animate-fade-in-up" style={{ animationDelay: `${i * 60}ms` }}>
-                <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <span className="font-semibold text-lg pr-4">{f.q}</span>
-                  <ChevronRight className="w-5 h-5 text-primary flex-shrink-0 transition-transform group-open:rotate-90" />
-                </summary>
-                <p className="mt-4 text-muted-foreground leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========== DISCLAIMER ========== */}
-      <section className="py-10">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto rounded-2xl border border-amber-200 bg-amber-50/60 p-6 flex items-start gap-4">
-            <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-amber-900/80 leading-relaxed">
-              <strong>Legal Disclaimer:</strong> LeXa provides legal information and guidance only. It does not constitute
-              legal advice or replace consultation with a qualified advocate. Always consult a licensed lawyer for
-              specific legal matters. Human-in-the-loop verification is enforced for all sensitive cases.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== CTA ========== */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="relative overflow-hidden rounded-[2.5rem] p-12 md:p-16 text-center bg-gradient-to-br from-primary via-purple-600 to-sky-500 shadow-elevated">
-            <div className="absolute inset-0 grid-bg opacity-20" />
-            <div className="blob w-96 h-96 bg-white/20 top-[-100px] left-[-80px]" />
-            <div className="blob w-96 h-96 bg-amber-300/30 bottom-[-100px] right-[-80px]" />
-            <div className="relative max-w-2xl mx-auto text-white">
-              <Sparkles className="w-10 h-10 mx-auto mb-4 opacity-80" />
-              <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-                Ready to understand your rights?
-              </h2>
-              <p className="text-white/85 text-lg mb-8">
-                Join thousands using LeXa for clear, private, and instant legal guidance across India.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/chat">
-                  <Button size="xl" className="rounded-full bg-white text-primary hover:bg-white/95 hover:scale-[1.02] shadow-elevated">
-                    <MessageSquare className="w-5 h-5 mr-2" />
-                    Ask AI Lawyer
-                  </Button>
-                </Link>
-                <Link to="/auth">
-                  <Button size="xl" variant="outline" className="rounded-full bg-transparent border-white/40 text-white hover:bg-white/10 hover:text-white">
-                    Create Free Account
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </Layout>
-  );
-};
+      </div>
+    </section>
+  </Layout>
+);
 export default Index;
