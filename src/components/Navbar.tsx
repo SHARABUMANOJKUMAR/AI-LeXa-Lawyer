@@ -49,10 +49,10 @@ export const Navbar: React.FC = () => {
               <LadyJustice size={40} className="text-primary" />
               <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            <div className="hidden sm:block">
-              <h1 className="font-serif text-lg font-bold text-gradient-gold leading-tight"> LeXa AI Lawyer</h1>
+            <div className="block">
+              <h1 className="font-serif text-lg font-bold bg-gradient-to-r from-orange-500 via-rose-500 to-violet-600 bg-clip-text text-transparent leading-tight"> LeXa AI Lawyer</h1>
               <p className="text-[10px] text-muted-foreground -mt-0.5">
-                Smart Judiciary of India
+                FIR-first • Telugu-first
               </p>
             </div>
           </Link>
